@@ -109,3 +109,19 @@ test("the display face is declared where its font variable exists", async () => 
   assert.match(css, /body\s*\{[^}]*--display:\s*var\(--font-trirong\)/, "--display must sit on body: next/font sets --font-trirong there, not on :root");
   assert.doesNotMatch(css.match(/:root\s*\{[\s\S]*?\}/)[0], /--font-trirong/);
 });
+
+/**
+ * PIN-0036: the cartoon mascot is raster art wrapped in SVG. An SVG loaded through `<img>`
+ * may not fetch anything outside itself, so a linked `href="mascot.png"` would render blank
+ * with no error anywhere. Every embedded image must be a data URI.
+ */
+test("brand SVGs embed their raster art instead of linking it", async () => {
+  for (const file of ["mascot-full", "mascot-bust", "mascot-head", "logo-mark", "logo-lockup", "favicon"]) {
+    const svg = await readFile(new URL(`../public/pinto/${file}.svg`, import.meta.url), "utf8");
+    const hrefs = [...svg.matchAll(/<image[^>]*href="([^"]+)"/g)].map((m) => m[1]);
+    assert.ok(hrefs.length > 0, `${file}.svg carries the mascot artwork`);
+    for (const href of hrefs) {
+      assert.match(href, /^data:image\/(webp|png);base64,/, `${file}.svg links ${href.slice(0, 40)}`);
+    }
+  }
+});

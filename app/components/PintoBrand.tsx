@@ -6,13 +6,17 @@
  * intrinsic sizes, rewritten as typed named exports to match this codebase.
  *
  * The three mascot crops exist because detail that reads at 300px turns to mush at 40px:
- * `full` carries the notification chip, `bust` drops it, `head` is just her face for
+ * `full` is the whole figure, `bust` stops at the shoulders, `head` is just her face for
  * anywhere a mark is needed. `favicon.svg` is a further-simplified fourth crop for 16px.
+ *
+ * PIN-0036: the cartoon mascot is raster art (drawn in ChatGPT), so each SVG wraps one
+ * embedded WebP/PNG at the old viewBox. File names and ratios are unchanged, so nothing
+ * here or in the ratio test had to move. The lockup keeps its vector wordmark.
  */
 
 /*
  * `next/image` is not the right tool here and the lint rule cannot tell: every asset in this
- * file is an SVG, which that pipeline passes through unoptimised, and this app builds through
+ * file is an SVG (some wrapping embedded raster art), which that pipeline passes through unoptimised, and this app builds through
  * vinext to a Cloudflare Worker with no image loader configured. Plain `<img>` with explicit
  * width and height already reserves the box, so there is no layout shift to fix.
  */
