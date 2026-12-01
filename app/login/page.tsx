@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { MessageCircle, Sparkles, UserRound } from "lucide-react";
+import { MessageCircle, UserRound } from "lucide-react";
 
 import { lineConfig } from "../api/auth/line/provider";
 import { PintoLogo, PintoMascot } from "../components/PintoBrand";
@@ -61,8 +61,7 @@ export default async function LoginPage() {
         <div className="login-divider"><span>หรือ</span></div>
 
         <form method="post" action="/api/auth/demo?as=owner">
-          <button type="submit" className="primary-button wide login-demo">
-            <Sparkles size={17} strokeWidth={1.9} />เข้าสู่ระบบตัวอย่าง — เจ้าของร้าน
+          <button type="submit" className="primary-button wide login-demo">เข้าสู่ระบบตัวอย่าง — เจ้าของร้าน
           </button>
         </form>
         <form method="post" action="/api/auth/demo?as=staff">

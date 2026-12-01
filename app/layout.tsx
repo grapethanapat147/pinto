@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { Geist_Mono, Noto_Sans_Thai } from "next/font/google";
+import { Geist_Mono, Noto_Sans_Thai, Trirong } from "next/font/google";
 import "./globals.css";
 
 const notoSansThai = Noto_Sans_Thai({
   variable: "--font-noto-sans-thai",
   subsets: ["latin", "thai"],
   weight: ["400", "500", "600", "700"],
+});
+
+/** Headings and large figures (PIN-0034): a Thai serif with real contrast, used light. */
+const trirong = Trirong({
+  variable: "--font-trirong",
+  subsets: ["latin", "thai"],
+  weight: ["400", "500"],
 });
 
 const geistMono = Geist_Mono({
@@ -54,7 +61,7 @@ export default function RootLayout({
   return (
     <html lang="th">
       <body
-        className={`${notoSansThai.variable} ${geistMono.variable} antialiased`}
+        className={`${notoSansThai.variable} ${trirong.variable} ${geistMono.variable} antialiased`}
       >
         {children}
       </body>

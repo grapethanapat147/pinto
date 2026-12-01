@@ -89,5 +89,23 @@ test("the focus ring is drawn in the brand colour", async () => {
   const css = await appCss();
   const rule = css.match(/:focus-visible[^{]*\{[^}]*\}/);
   assert.ok(rule, "there must be a visible focus style");
-  assert.match(rule[0], /rgba\(200, 84, 16/, "focus ring must be the brand orange, not the template green");
+  assert.match(rule[0], /outline: 2px solid var\(--brand\)/, "focus ring must be the accent token, not a literal");
+});
+
+/* PIN-0034: the decorations the restyle removed do not come back. */
+test("no sparkles, no decorative gradients", async () => {
+  const { readdirSync, readFileSync } = await import("node:fs");
+  const dir = new URL("../app/components/", import.meta.url);
+  const sparkled = readdirSync(dir).filter((file) => /Sparkles|className="spark/.test(readFileSync(new URL(file, dir), "utf8")));
+  assert.deepEqual(sparkled, [], "sparkle icons read as generated UI");
+
+  // the only gradients left draw chart gridlines ("to bottom"); angled ones were surface decoration
+  const angled = withoutComments(await appCss()).match(/linear-gradient\(\s*\d+deg[^;]*/g) ?? [];
+  assert.deepEqual(angled, []);
+});
+
+test("the display face is declared where its font variable exists", async () => {
+  const css = withoutComments(await appCss());
+  assert.match(css, /body\s*\{[^}]*--display:\s*var\(--font-trirong\)/, "--display must sit on body: next/font sets --font-trirong there, not on :root");
+  assert.doesNotMatch(css.match(/:root\s*\{[\s\S]*?\}/)[0], /--font-trirong/);
 });

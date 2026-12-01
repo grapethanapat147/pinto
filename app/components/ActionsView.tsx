@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { ActionToneIcon } from "./ActionToneIcon";
 import { EmptyState } from "./EmptyState";
@@ -17,7 +17,7 @@ export function ActionsView({ actions, activeCount, urgentCount, filter, setFilt
   return (
     <>
       <section className="action-hero panel">
-        <div><span className="spark dark"><Sparkles size={20} /></span><div><p>สรุปโดย Pinto</p><h2>{activeCount > 0 ? `มี ${activeCount} เรื่องที่ควรจัดการ` : "วันนี้ไม่มีเรื่องที่ต้องจัดการแล้ว"}</h2><small>คำนวณจากออเดอร์ สต๊อก แชต และค่าโฆษณาของร้าน รายการจะหายไปเองเมื่อแก้แล้ว</small></div></div>
+        <div><div><p>สรุปจากข้อมูลร้าน</p><h2>{activeCount > 0 ? `มี ${activeCount} เรื่องที่ควรจัดการ` : "วันนี้ไม่มีเรื่องที่ต้องจัดการแล้ว"}</h2><small>คำนวณจากออเดอร์ สต๊อก แชต และค่าโฆษณาของร้าน รายการจะหายไปเองเมื่อแก้แล้ว</small></div></div>
         <div className="impact-total"><span>ต้องทำวันนี้</span><strong>{urgentCount} เรื่อง</strong></div>
       </section>
       <div className="toolbar-row">

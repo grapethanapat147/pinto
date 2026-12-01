@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Sparkles, X } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 
 import { ActionToneIcon } from "./ActionToneIcon";
 import { StatusPill } from "./StatusPill";
@@ -19,7 +19,7 @@ export function ActionDrawer({ action, onClose, onGo, onSnooze }: { action: Shop
         <h2>{action.title}</h2><p className="drawer-detail">{action.detail}</p>
         {action.amount && <div className="impact-box"><span>ตัวเลขที่เกี่ยวข้อง</span><strong>{action.amount}</strong><small>{action.channel}</small></div>}
         <section><p className="drawer-label">ถ้าไม่ทำ</p><p>{action.consequence}</p></section>
-        <section className="recommendation-box"><p className="drawer-label"><Sparkles size={16} />คำแนะนำ</p><p>{action.recommendation}</p></section>
+        <section className="recommendation-box"><p className="drawer-label">คำแนะนำ</p><p>{action.recommendation}</p></section>
         <section><p className="drawer-label">ข้อมูลที่ใช้</p><p>{action.basis}</p></section>
         <footer><button className="primary-button wide icon-text-button" onClick={onGo}>{action.cta.label} <ArrowRight size={16} /></button><button className="secondary-button wide" onClick={onSnooze}>ซ่อนถึงพรุ่งนี้</button><small>รายการนี้จะหายไปเองเมื่อข้อมูลไม่ตรงเงื่อนไขแล้ว</small></footer>
       </aside>

@@ -3,8 +3,8 @@ import {
   Cable,
   Home as HomeIcon,
   Inbox,
+  ListChecks,
   PackageCheck,
-  Sparkles,
   TrendingUp,
   UsersRound,
   WalletCards,
@@ -14,7 +14,7 @@ import type { NavItem, View, ViewTitle } from "../types";
 
 export const navItems: NavItem[] = [
   { id: "today", label: "วันนี้", icon: HomeIcon },
-  { id: "actions", label: "สิ่งที่ต้องทำ", icon: Sparkles },
+  { id: "actions", label: "สิ่งที่ต้องทำ", icon: ListChecks },
   { id: "orders", label: "ออเดอร์", icon: PackageCheck },
   { id: "inbox", label: "ข้อความลูกค้า", icon: Inbox },
   { id: "stock", label: "สินค้าและสต๊อก", icon: Boxes },

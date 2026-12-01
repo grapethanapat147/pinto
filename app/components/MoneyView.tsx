@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { ChannelLogo } from "./ChannelLogo";
 import { EmptyState } from "./EmptyState";
@@ -34,9 +34,9 @@ export function MoneyView({ payouts, metrics, onAddCost }: { payouts: Payout[]; 
         </article>
         {/* What this profit leaves out, from the data rather than a promise (PIN-0027). */}
         {today.partial ? (
-          <article className="panel money-note"><span className="spark dark"><AlertTriangle size={20} /></span><p>ข้อมูลยังไม่ครบ</p><h3>กำไรนี้ยังสูงกว่าความจริง</h3><p>สินค้า {missing.length} รายการยังไม่มีต้นทุน{missing.length > 0 ? ` (${missing.join(", ")})` : ""} จึงคิดต้นทุนได้ {today.coverage} ของยอดขาย และยังไม่รวมค่าธรรมเนียมกับค่าส่ง ซึ่งจะหักให้เมื่อเชื่อมต่อแพลตฟอร์มจริง</p><button className="quiet-button wide icon-text-button" onClick={onAddCost}>เพิ่มต้นทุนสินค้า <ArrowRight size={15} /></button></article>
+          <article className="panel money-note"><p>ข้อมูลยังไม่ครบ</p><h3>กำไรนี้ยังสูงกว่าความจริง</h3><p>สินค้า {missing.length} รายการยังไม่มีต้นทุน{missing.length > 0 ? ` (${missing.join(", ")})` : ""} จึงคิดต้นทุนได้ {today.coverage} ของยอดขาย และยังไม่รวมค่าธรรมเนียมกับค่าส่ง ซึ่งจะหักให้เมื่อเชื่อมต่อแพลตฟอร์มจริง</p><button className="quiet-button wide icon-text-button" onClick={onAddCost}>เพิ่มต้นทุนสินค้า <ArrowRight size={15} /></button></article>
         ) : (
-          <article className="panel money-note"><span className="spark dark"><Check size={20} /></span><p>ต้นทุนครบทุกรายการ</p><h3>กำไรนี้คิดจากต้นทุนจริง</h3><p>ยังไม่รวมค่าธรรมเนียมกับค่าส่ง ซึ่งจะหักให้เมื่อเชื่อมต่อแพลตฟอร์มจริง</p></article>
+          <article className="panel money-note"><p>ต้นทุนครบทุกรายการ</p><h3>กำไรนี้คิดจากต้นทุนจริง</h3><p>ยังไม่รวมค่าธรรมเนียมกับค่าส่ง ซึ่งจะหักให้เมื่อเชื่อมต่อแพลตฟอร์มจริง</p></article>
         )}
       </section>
       <section className="panel payout-panel">
