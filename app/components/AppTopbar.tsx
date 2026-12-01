@@ -24,7 +24,6 @@ export function AppTopbar({ view, kickers, period, activeCount, onChangePeriod, 
         <button className="icon-button notification-button" aria-label="ดูการแจ้งเตือน" onClick={onOpenActions}>
           <Bell size={18} strokeWidth={1.8} />{activeCount > 0 && <i />}
         </button>
-        <button className="profile" aria-label="เปิดโปรไฟล์" onClick={() => notify("ตัวอย่าง — โปรไฟล์และการตั้งค่าบัญชียังไม่เปิดใช้งาน", "demo")}>ม</button>
       </div>
     </header>
   );

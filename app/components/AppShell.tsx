@@ -118,7 +118,8 @@ export function AppShell({
   function changeView(nextView: View) {
     setView(nextView);
     setMobileMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    // instant: a smooth scroll showed the new view mid-page for half a second
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
 
   return (
@@ -126,6 +127,7 @@ export function AppShell({
       <AppSidebar
         view={view}
         activeCount={activeActions.length}
+        unreadCount={Number(metrics.tiles.today?.find((tile) => tile.key === "quick_reply")?.value ?? 0)}
         mobileMenuOpen={mobileMenuOpen}
         signedInAs={signedInAs}
         shopName={shopName}
@@ -146,7 +148,7 @@ export function AppShell({
         />
 
         <div className="page-body">
-          {view === "today" && <TodayView period={period} signedInAs={signedInAs} checklistClosed={checklistClosed} actions={activeActions.slice(0, 3)} metrics={metrics} payouts={payouts} canSeeFinance={canSeeFinance} onOpenAction={setSelectedAction} onViewActions={() => changeView("actions")} onNavigate={changeView} notify={notify} />}
+          {view === "today" && <TodayView period={period} signedInAs={signedInAs} checklistClosed={checklistClosed} actions={activeActions.slice(0, 3)} actionCount={activeActions.length} urgentCount={activeActions.filter((item) => item.urgent).length} metrics={metrics} payouts={payouts} canSeeFinance={canSeeFinance} onOpenAction={setSelectedAction} onViewActions={() => changeView("actions")} onNavigate={changeView} notify={notify} />}
           {view === "actions" && (
             <ActionsView
               actions={visibleActions}
@@ -157,12 +159,12 @@ export function AppShell({
               onOpenAction={setSelectedAction}
             />
           )}
-          {view === "orders" && <OrdersView query={query} setQuery={setQuery} orders={visibleOrders} shown={orders.length} total={orderTotal} tiles={metrics.tiles.orders ?? []} notify={notify} />}
+          {view === "orders" && <OrdersView query={query} setQuery={setQuery} orders={visibleOrders} shown={orders.length} total={orderTotal} tiles={metrics.tiles.orders ?? []} />}
           {view === "inbox" && <InboxView conversations={conversations} tiles={metrics.tiles.inbox ?? []} notify={notify} />}
           {view === "stock" && <StockView inventory={inventory} metrics={metrics} channelSync={channelSync} recommendation={recommendations.stock} notify={notify} />}
-          {view === "growth" && <GrowthView campaigns={campaigns} metrics={metrics} recommendation={recommendations.growth} notify={notify} />}
-          {view === "customers" && <CustomersView metrics={metrics} recommendation={recommendations.customers} notify={notify} />}
-          {view === "money" && canSeeFinance && <MoneyView payouts={payouts} metrics={metrics} notify={notify} onAddCost={() => changeView("stock")} />}
+          {view === "growth" && <GrowthView campaigns={campaigns} metrics={metrics} recommendation={recommendations.growth} />}
+          {view === "customers" && <CustomersView metrics={metrics} recommendation={recommendations.customers} />}
+          {view === "money" && canSeeFinance && <MoneyView payouts={payouts} metrics={metrics} onAddCost={() => changeView("stock")} />}
           {view === "connections" && canSeeFinance && <ConnectionsView connections={connections} notify={notify} />}
         </div>
       </section>

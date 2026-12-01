@@ -1,6 +1,6 @@
 "use client";
 
-import { LayoutGrid, LogOut, Sparkles } from "lucide-react";
+import { LayoutGrid, LogOut } from "lucide-react";
 
 import { PintoLogo } from "./PintoBrand";
 import { isVisibleTo, navItems } from "../fixtures/navigation";
@@ -28,7 +28,7 @@ function initials(name: string): string {
   return (firstGrapheme(words[0]) + firstGrapheme(words[1])).toUpperCase();
 }
 
-export function AppSidebar({ view, activeCount, mobileMenuOpen, signedInAs, shopName, canSeeFinance, onChangeView, onToggleMobileMenu }: { view: View; activeCount: number; mobileMenuOpen: boolean; signedInAs: string; shopName: string; canSeeFinance: boolean; onChangeView: (view: View) => void; onToggleMobileMenu: () => void }) {
+export function AppSidebar({ view, activeCount, unreadCount, mobileMenuOpen, signedInAs, shopName, canSeeFinance, onChangeView, onToggleMobileMenu }: { view: View; activeCount: number; unreadCount: number; mobileMenuOpen: boolean; signedInAs: string; shopName: string; canSeeFinance: boolean; onChangeView: (view: View) => void; onToggleMobileMenu: () => void }) {
   return (
     <aside className="sidebar">
       <button className="brand" onClick={() => onChangeView("today")} aria-label="กลับหน้าวันนี้">
@@ -50,7 +50,7 @@ export function AppSidebar({ view, activeCount, mobileMenuOpen, signedInAs, shop
           >
             <span><Icon size={18} strokeWidth={1.8} /></span><em>{item.label}</em>
             {item.id === "actions" && activeCount > 0 && <b>{activeCount}</b>}
-            {item.id === "inbox" && <b>7</b>}
+            {item.id === "inbox" && unreadCount > 0 && <b>{unreadCount}</b>}
           </button>
           );
         })}
@@ -75,9 +75,6 @@ export function AppSidebar({ view, activeCount, mobileMenuOpen, signedInAs, shop
         <span><LayoutGrid size={21} /></span><em>เพิ่มเติม</em>
       </button>
       <div className="sidebar-lower">
-        {/* The card is about profit accuracy and its button now navigates to an owner-only
-            view, so a staff member would be offered a door that leads nowhere. */}
-        {canSeeFinance && <div className="upgrade-card"><span><Sparkles size={16} strokeWidth={1.9} /></span><strong>ปลดล็อกข้อมูลเชิงลึก</strong><small>เชื่อมต้นทุนให้ครบ เพื่อเห็นกำไรที่แม่นยำขึ้น</small><button onClick={() => onChangeView("connections")}>จัดการการเชื่อมต่อ</button></div>}
         <div className="store-card">
           <div className="store-avatar" aria-hidden="true">{initials(shopName)}</div>
           <div><strong>{shopName}</strong><small>{signedInAs}</small></div>

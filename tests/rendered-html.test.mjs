@@ -82,7 +82,7 @@ test("server-renders the Pinto seller dashboard", async () => {
   }
 
   assert.match(html, /หน้าหลัก/);
-  assert.match(html, /ภาพรวมร้าน/);
+  assert.match(html, /สวัสดี/);
 });
 
 test("emits site-specific social metadata", async () => {
@@ -215,13 +215,13 @@ test("greets whoever is signed in, and names their own shop", async () => {
 
   // The seeded demo owner is คุณมะลิ of Mali Living, so the strings are right for *this*
   // session — what matters is where they come from.
-  assert.match(ownerHtml, /ยินดีต้อนรับกลับ คุณมะลิ!/);
+  assert.match(ownerHtml, /สวัสดี คุณมะลิ/);
 
   const staffCookie = await signIn("staff");
   const staffHtml = text(await (await render("/", { cookie: staffCookie })).text());
 
-  assert.match(staffHtml, /ยินดีต้อนรับกลับ คุณฟ้า/, "a different user must get their own name");
-  assert.doesNotMatch(staffHtml, /ยินดีต้อนรับกลับ คุณมะลิ/, "the demo owner's name must not be baked in");
+  assert.match(staffHtml, /สวัสดี คุณฟ้า/, "a different user must get their own name");
+  assert.doesNotMatch(staffHtml, /สวัสดี คุณมะลิ/, "the demo owner's name must not be baked in");
 
   // The shop's own name, asserted against the rendered store card rather than anywhere in
   // the document — the serialised RSC props carry the name too, so a document-wide match
@@ -1496,4 +1496,40 @@ test("names every channel a product is behind on, not just the first", async () 
     .run();
   const restored = (await listInventory(session)).find((row) => row.sku === "ML-CV-018");
   assert.equal(restored.sync, "ครบ 3 ช่องทาง");
+});
+
+/* ---------------------------------------------------------------- PIN-0033 */
+
+test("the day summary is composed from the figures, and names the first thing to do", async () => {
+  const { daySummary } = await import("../app/format.ts");
+  const base = { when: "วันนี้ ", sales: "฿100", orders: "3", profit: "฿40", change: "7.3%", trend: "up" };
+
+  assert.equal(
+    daySummary({ ...base, actionCount: 6, urgentCount: 3, firstAction: "โคมไฟหมดสต๊อก" }),
+    "วันนี้ ขายได้ ฿100 จาก 3 ออเดอร์ กำไร ฿40 (↑ 7.3%) มี 6 เรื่องรอจัดการ ต้องทำวันนี้ 3 เรื่อง เริ่มที่ “โคมไฟหมดสต๊อก”"
+  );
+  // nothing urgent, nothing to start with, no change to report: none of those clauses appear
+  assert.equal(
+    daySummary({ ...base, trend: "flat", actionCount: 2, urgentCount: 0 }),
+    "วันนี้ ขายได้ ฿100 จาก 3 ออเดอร์ กำไร ฿40 มี 2 เรื่องรอจัดการ"
+  );
+  assert.match(daySummary({ ...base, actionCount: 0, urgentCount: 0 }), /ไม่มีเรื่องค้าง/);
+});
+
+test("Today opens with the summary, and channels carry their real marks", async () => {
+  const html = (await (await render()).text()).replace(/<!--.*?-->/g, "");
+  assert.match(html, /class="day-summary">[^<]*ขายได้ ฿[\d,]+ จาก [\d,]+ ออเดอร์/);
+  for (const [name, colour] of [["Shopee", "#EE4D2D"], ["LINE", "#06C755"], ["TikTok", "#000000"]]) {
+    assert.match(html, new RegExp(`class="channel-logo"[^>]*><svg[^>]*fill="${colour}"`), `${name} has no mark`);
+  }
+});
+
+test("no control exists only to say it is not built yet", async () => {
+  const { readdirSync, readFileSync } = await import("node:fs");
+  const dir = new URL("../app/components/", import.meta.url);
+  const offenders = readdirSync(dir)
+    .filter((file) => file.endsWith(".tsx"))
+    // Connections keeps one: its button is disabled, with the reason beside it, until a provider has credentials
+    .filter((file) => file !== "ConnectionsView.tsx" && /ตัวอย่าง —/.test(readFileSync(new URL(file, dir), "utf8")));
+  assert.deepEqual(offenders, []);
 });

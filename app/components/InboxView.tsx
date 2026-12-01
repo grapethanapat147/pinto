@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { CircleCheck, RefreshCw, Send, ShoppingCart, Sparkles } from "lucide-react";
+import { CircleCheck, Send, ShoppingCart } from "lucide-react";
 
 import { EmptyState } from "./EmptyState";
+import { ChannelLogo } from "./ChannelLogo";
 import { ExampleTag } from "./StatusPill";
 import type { Conversation, MetricTile, Notify } from "../types";
 
@@ -65,11 +66,11 @@ export function InboxView({ conversations, tiles, notify }: { conversations: Con
 
       <section className="panel inbox-shell">
         <aside className="conversation-sidebar">
-          <header><div><p>กล่องข้อความรวม</p><h3>ลูกค้าที่รอคุณอยู่</h3></div><button onClick={() => notify("ตัวอย่าง — ยังไม่ได้เชื่อมต่อช่องทางแชต จึงไม่มีข้อความใหม่", "demo")} aria-label="อัปเดตข้อความ"><RefreshCw size={17} /></button></header>
+          <header><div><p>กล่องข้อความรวม</p><h3>ลูกค้าที่รอคุณอยู่</h3></div></header>
           <div className="inbox-channel-filter">{channelFilters.map((item) => <button key={item} className={channelFilter === item ? "active" : ""} onClick={() => changeChannelFilter(item)}>{item}</button>)}</div>
           <div className="conversation-list">{filteredConversations.map((conversation) => (
             <button key={conversation.id} className={selectedConversation.id === conversation.id ? "active" : ""} onClick={() => setSelectedConversationId(conversation.id)}>
-              <span className={`channel-logo ${conversation.channelAccent}`}>{conversation.channel[0]}</span>
+              <ChannelLogo code={conversation.channelAccent} name={conversation.channel} />
               <div><strong>{conversation.name}</strong><small>{conversation.preview}</small><em>{conversation.topic}</em></div>
               <span className="conversation-meta"><small>{conversation.time}</small>{conversation.unread > 0 && <b>{conversation.unread}</b>}</span>
             </button>
@@ -77,14 +78,14 @@ export function InboxView({ conversations, tiles, notify }: { conversations: Con
         </aside>
 
         <article className="conversation-detail">
-          <header><div><span className={`channel-logo ${selectedConversation.channelAccent}`}>{selectedConversation.channel[0]}</span><div><h3>{selectedConversation.name}</h3><p>{selectedConversation.channel} · ตอบกลับเร็ว</p></div></div><button className="secondary-button" onClick={() => notify(`ตัวอย่าง — หน้ารายละเอียดออเดอร์ ${selectedConversation.order} ยังไม่เปิดใช้งาน`, "demo")}>{selectedConversation.order}</button></header>
+          <header><div><ChannelLogo code={selectedConversation.channelAccent} name={selectedConversation.channel} /><div><h3>{selectedConversation.name}</h3><p>{selectedConversation.channel} · ตอบกลับเร็ว</p></div></div><span className="order-ref">{selectedConversation.order}</span></header>
           <div className="conversation-context"><span><ShoppingCart size={16} />{selectedConversation.topic}</span><span><CircleCheck size={16} />ลูกค้าเดิม · 3 ออเดอร์</span></div>
           <div className="message-thread">
             <div className="message-date">วันนี้</div>
             {selectedConversation.messages.map((message, index) => <div className={`message-bubble ${message.from}`} key={`${selectedConversation.id}-${index}`}><p>{message.text}</p><span>{message.time}</span></div>)}
             {sentReplies.filter((message) => message.conversationId === selectedConversation.id).map((message, index) => <div className="message-bubble shop" key={`reply-${selectedConversation.id}-${index}`}><p>{message.text}</p><span>{message.time}</span></div>)}
           </div>
-          <div className="smart-replies"><span><Sparkles size={15} />คำตอบแนะนำ</span><div><button onClick={() => setReplyText("ได้เลยค่ะ ทางร้านจัดส่งวันนี้ คาดว่าจะถึงภายในวันศุกร์นะคะ")}>แจ้งวันจัดส่ง</button><button onClick={() => setReplyText("ได้ค่ะ เดี๋ยวทางร้านตรวจสอบและแก้ไขให้ก่อนจัดส่งนะคะ")}>ยืนยันการแก้ไข</button></div></div>
+          <div className="smart-replies"><span>ข้อความสำเร็จรูป</span><div><button onClick={() => setReplyText("ได้เลยค่ะ ทางร้านจัดส่งวันนี้ คาดว่าจะถึงภายในวันศุกร์นะคะ")}>แจ้งวันจัดส่ง</button><button onClick={() => setReplyText("ได้ค่ะ เดี๋ยวทางร้านตรวจสอบและแก้ไขให้ก่อนจัดส่งนะคะ")}>ยืนยันการแก้ไข</button></div></div>
           <form className="reply-box" onSubmit={(event) => { event.preventDefault(); void sendReply(); }}><input value={replyText} onChange={(event) => setReplyText(event.target.value)} placeholder="พิมพ์ข้อความตอบลูกค้า…" aria-label="ข้อความตอบลูกค้า" /><button type="submit" aria-label="ส่งข้อความ"><Send size={18} /></button></form>
         </article>
       </section>

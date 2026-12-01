@@ -2,6 +2,7 @@
 
 import { Cable, Link2Off, RefreshCw } from "lucide-react";
 
+import { ChannelLogo } from "./ChannelLogo";
 import { StatusPill } from "./StatusPill";
 import type { ChannelConnection, Notify } from "../types";
 
@@ -70,9 +71,7 @@ export function ConnectionsView({
                 const { label, icon: Icon } = action(connection);
                 return (
                   <article className="connection-row" key={connection.code}>
-                    <i className={`channel-logo ${connection.accent}`} aria-hidden="true">
-                      {connection.displayName[0]}
-                    </i>
+                    <ChannelLogo code={connection.accent} name={connection.displayName} />
 
                     <div className="connection-copy">
                       <strong>{connection.displayName}</strong>

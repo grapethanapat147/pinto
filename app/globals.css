@@ -166,7 +166,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(200, 84, 16,
 .table-row > span:first-child { display: flex; align-items: center; gap: 10px; }
 .table-row strong { font-size: 14px; }
 .channel-logo { width: 25px; height: 25px; display: inline-grid; place-items: center; border-radius: var(--radius-card); background: var(--canvas); color: #3d4a44; font-size: 12px; font-style: normal; font-weight: 800; }
-.channel-logo.tiktok { background: #eef0f2; color: #1f2a30; }.channel-logo.shopee { background: var(--brand-soft); color: #d55e34; }.channel-logo.line { background: #eaf7eb; color: #159342; }.channel-logo.meta { background: #ebf2fb; color: #3974bd; }
+.channel-logo svg { width: 58%; height: 58%; display: block; }
 
 .action-hero { min-height: 153px; display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 29px 31px; margin-bottom: 18px; background: linear-gradient(120deg, #fff, #f2f8f5); }
 .action-hero > div:first-child { display: flex; align-items: flex-start; gap: 17px; }
@@ -311,7 +311,7 @@ button.campaign-row:hover { background: var(--canvas); }.campaign-row.campaign-h
 .compact-action-panel { padding: 21px 23px 5px; }.compact-action-list { margin-top: 12px; }.compact-action-list > button { width: 100%; min-height: 78px; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto 16px; align-items: center; gap: 13px; padding: 10px 3px; border: 0; border-top: 1px solid var(--line); background: transparent; text-align: left; transition: background .16s ease, padding .16s ease; }.compact-action-list > button:hover { padding-inline: 9px; background: #fdfaf8; }.action-symbol { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 10px; font-size: 15px; font-weight: 800; }.action-symbol.danger { background: var(--danger-soft); color: var(--danger); }.action-symbol.warning { background: var(--warning-soft); color: var(--warning); }.action-symbol.success { background: var(--success-soft); color: var(--success); }.compact-action-list strong, .compact-action-list small { display: block; }.compact-action-list strong { margin-bottom: 4px; font-size: 13px; }.compact-action-list small { max-width: 420px; overflow: hidden; color: var(--muted); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }.compact-action-list b { color: #a64a19; font-size: 12px; }.compact-action-list > button > i { color: var(--muted); font-style: normal; }
 .channel-panel { padding-top: 21px; border-radius: var(--radius-card); }
 
-.right-rail { display: grid; gap: 28px; padding: 0 0 2px; }.calendar-panel { padding: 23px 22px 19px; }.calendar-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; }.calendar-head strong { font-size: 15px; }.calendar-head button { width: 28px; height: 28px; border: 0; background: transparent; font-size: 23px; font-weight: 350; }.weekdays, .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }.weekdays { margin-bottom: 6px; }.weekdays span { color: var(--muted); text-align: center; font-size: 11px; }.calendar-grid button { position: relative; aspect-ratio: 1; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; font-size: 12px; }.calendar-grid button:hover { background: var(--canvas); }.calendar-grid button.selected { background: var(--brand); color: white; box-shadow: none; }.calendar-grid button.has-event:not(.selected)::after { content: ""; position: absolute; bottom: 4px; width: 3px; height: 3px; border-radius: 50%; background: var(--brand); }.calendar-cta { width: 100%; margin-top: 15px; padding: 10px 14px; border: 1px solid #403b38; border-radius: var(--radius-button); background: white; font-size: 12px; font-weight: 640; }
+.right-rail { display: grid; gap: 28px; padding: 0 0 2px; }.calendar-panel { padding: 23px 22px 19px; }.calendar-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; }.calendar-head strong { font-size: 15px; }.calendar-head button { width: 28px; height: 28px; border: 0; background: transparent; font-size: 23px; font-weight: 350; }.weekdays, .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }.weekdays { margin-bottom: 6px; }.weekdays span { color: var(--muted); text-align: center; font-size: 11px; }.calendar-grid span[class] { position: relative; aspect-ratio: 1; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; font-size: 12px; }.calendar-grid span[class].selected { background: var(--brand); color: white; box-shadow: none; }.calendar-grid span[class].has-event:not(.selected)::after { content: ""; position: absolute; bottom: 4px; width: 3px; height: 3px; border-radius: 50%; background: var(--brand); }.calendar-cta { width: 100%; margin-top: 15px; padding: 10px 14px; border: 1px solid #403b38; border-radius: var(--radius-button); background: white; font-size: 12px; font-weight: 640; }
 .payout-schedule { display: grid; gap: 10px; }.rail-heading { display: flex; align-items: center; justify-content: space-between; padding: 0 1px 2px; }.rail-heading h3 { margin: 0; font-size: 15px; }.rail-heading button { border: 0; background: transparent; color: var(--muted); font-size: 11px; }.payout-schedule article { min-height: 71px; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 12px 13px; border: 1px solid var(--line); border-radius: var(--radius-card); background: white; }.payout-schedule article strong, .payout-schedule article span { display: block; }.payout-schedule article strong { margin-bottom: 3px; font-size: 12px; }.payout-schedule article span { color: var(--muted); font-size: 11px; }.payout-schedule article > b { font-size: 12px; }
 
 .primary-button { background: var(--brand); border-color: var(--brand); }.quiet-button { color: #b64a0d; }.status-pill.good, .status-pill.success { background: var(--success-soft); color: var(--success); }.status-pill.warning { background: var(--warning-soft); color: var(--warning); }.up { color: var(--muted) !important; }.spark.dark { background: #f8e8dd; color: #bd4b0c; }.action-hero { background: linear-gradient(120deg, #fff, #fdf5f0); }.action-hero p, .estimate-box strong, .customer-value strong, .breakdown-total span, .breakdown-total strong { color: #b84a0c; }.breakdown-total { background: var(--brand-soft); }.money-hero article:first-child { background: linear-gradient(135deg, #c65a18, var(--brand-dark)); }.waterfall-column .wf-profit { background: var(--brand); }.region-list i { background: linear-gradient(90deg, #e29361, var(--brand)); }.confidence i { background: var(--brand); }.confidence strong { color: #b84a0c; }.recommendation-box { border-color: #f0ddcf; background: var(--brand-soft); }.recommendation-box .drawer-label { color: #b64a0d; }
@@ -410,7 +410,7 @@ button { min-height: 42px; }
 .weekdays span { font-size: 14px; }
 /* A grid item cannot shrink below its own content, so a 39px day cell pushed the 7-column
    calendar past a 360px phone. `min-width: 0` lets the track win. */
-.calendar-grid button { min-width: 0; min-height: 39px; font-size: 15px; }
+.calendar-grid span[class] { min-width: 0; min-height: 39px; font-size: 15px; }
 .calendar-cta { min-height: 48px; margin-top: 17px; font-size: 15px; }
 .rail-heading h3 { font-size: 17px; }
 .rail-heading button { font-size: 15px; }
@@ -570,10 +570,12 @@ button.stock-row:hover { background: #fdfaf8; }
 .restock-list span { color: var(--muted); }
 .restock-list strong { flex: 0 0 auto; color: #a94309; }
 .channel-sync-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.channel-sync-grid article { min-height: 88px; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 13px; padding: 15px 16px; border: 1px solid var(--line); border-radius: var(--radius-card); background: white; }
+.channel-sync-grid article { min-height: 88px; display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 13px; padding: 15px 16px; border: 1px solid var(--line); border-radius: var(--radius-card); background: white; }
 .channel-sync-grid strong, .channel-sync-grid span { display: block; }
 .channel-sync-grid strong { margin-bottom: 3px; font-size: 15px; }
 .channel-sync-grid span:not(.status-pill) { color: var(--muted); font-size: 14px; }
+/* Pill under the name: a third of the row is too narrow for "TikTok Shop" beside "ต้องตรวจสอบ". */
+.channel-sync-grid .status-pill { grid-column: 2; justify-self: start; }
 
 .inbox-shell { min-height: 719px; display: grid; grid-template-columns: 330px minmax(0, 1fr); overflow: hidden; box-shadow: none; }
 .conversation-sidebar { min-width: 0; border-right: 1px solid var(--line); background: var(--surface); }
@@ -746,6 +748,15 @@ button.stock-row:hover { background: #fdfaf8; }
 .onboarding-steps li.done .onboarding-tick { border-color: var(--brand); background: var(--brand); color: var(--surface); }
 .onboarding-steps li.locked { opacity: .6; }
 
+/* PIN-0033: real platform marks, a static calendar, and the day summary. */
+.calendar-head small { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
+.calendar-head small i { width: 5px; height: 5px; border-radius: 50%; background: var(--brand); }
+.day-summary { max-width: 68ch; line-height: 1.65; }
+.order-ref { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.payout-row > strong:first-child { display: flex; align-items: center; gap: 10px; }
+/* "5 ก.ย." wrapped onto two lines and the day number sat on top of the bars */
+.paired-chart-group > span { white-space: nowrap; text-align: center; font-size: 12px; }
+
 /* PIN-0030: blocks with no data behind them say so. */
 .example-note { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; color: var(--muted); font-size: 14px; }
 
@@ -917,7 +928,10 @@ button.stock-row:hover { background: #fdfaf8; }
   .mobile-more-button { width: auto; min-width: 0; max-width: none; min-height: 65px; flex: 1 1 0; display: grid; place-items: center; padding: 0; border: 0; border-radius: 12px; background: transparent; color: var(--muted); }
   .mobile-more-button.active { background: var(--canvas); color: #b94b0d; }
   .mobile-more-button span { display: grid; place-items: center; }
-  .mobile-more-button em { display: none; }
+  /* icons alone left four of five destinations unnamed */
+  .sidebar .nav-item, .mobile-more-button { display: flex; flex-direction: column; justify-content: center; gap: 3px; }
+  .sidebar .nav-item em, .mobile-more-button em { display: block; font-size: 11px; font-style: normal; font-weight: 500; white-space: nowrap; }
+  .paired-chart-group > span { font-size: 10px; }
   .mobile-more-backdrop { position: fixed; inset: 0; z-index: 70; display: flex; align-items: flex-end; padding-bottom: 86px; background: rgba(36,28,24,.25); backdrop-filter: blur(2px); }
   .mobile-more-sheet { width: 100%; max-height: 72vh; overflow-y: auto; padding: 20px 19px 21px; border-radius: 20px 20px 0 0; background: white; border-top: 1px solid var(--line); box-shadow: none; }
   .mobile-more-sheet > header { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 13px; }
@@ -936,6 +950,8 @@ button.stock-row:hover { background: #fdfaf8; }
   .quick-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stock-heading { align-items: flex-start; }
   .channel-sync-grid { grid-template-columns: 1fr; }
+  .channel-sync-grid article { grid-template-columns: 34px minmax(0, 1fr) auto; }
+  .channel-sync-grid .status-pill { grid-column: auto; }
   .inbox-shell { min-height: auto; display: block; }
   .conversation-sidebar { max-height: 390px; overflow-y: auto; border-right: 0; border-bottom: 1px solid var(--line); }
   .conversation-detail { min-height: 650px; }

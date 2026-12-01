@@ -86,3 +86,17 @@ export function formatChange(current: number, previous: number): { text: string;
 export function trendArrow(trend: "up" | "down" | "flat"): string {
   return trend === "up" ? "↑" : trend === "down" ? "↓" : "→";
 }
+
+/**
+ * One sentence that opens Today (PIN-0033): what happened and what to do first. Composed from
+ * figures the page already computes — no model, so it can never say something the data does not.
+ */
+export function daySummary({ when, sales, orders, profit, change, trend, actionCount, urgentCount, firstAction }: {
+  when: string; sales: string; orders: string; profit: string; change: string; trend: "up" | "down" | "flat";
+  actionCount: number; urgentCount: number; firstAction?: string;
+}): string {
+  const result = `${when}ขายได้ ${sales} จาก ${orders} ออเดอร์ กำไร ${profit}${trend === "flat" ? "" : ` (${trendArrow(trend)} ${change})`}`;
+  if (actionCount === 0) return `${result} ตอนนี้ไม่มีเรื่องค้างให้จัดการ`;
+  const urgent = urgentCount > 0 ? ` ต้องทำวันนี้ ${urgentCount} เรื่อง` : "";
+  return `${result} มี ${actionCount} เรื่องรอจัดการ${urgent}${firstAction ? ` เริ่มที่ “${firstAction}”` : ""}`;
+}

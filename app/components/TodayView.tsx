@@ -1,29 +1,25 @@
 "use client";
 
-import { useState } from "react";
 import {
   ArrowRight,
   BadgeDollarSign,
   Boxes,
-  CalendarDays,
-  ChevronLeft,
-  ChevronRight,
   Clock3,
   Megaphone,
   MessageCircle,
   PackageCheck,
   PackageOpen,
-  Plus,
 } from "lucide-react";
 
 import { ActionToneIcon } from "./ActionToneIcon";
 import { EmptyState } from "./EmptyState";
 import { OnboardingChecklist } from "./OnboardingChecklist";
+import { ChannelLogo } from "./ChannelLogo";
 import { ExampleTag, StatusPill } from "./StatusPill";
-import { trendArrow } from "../format";
+import { daySummary, trendArrow } from "../format";
 import type { DashboardMetrics, Notify, Payout, ShopAction, Trend, View } from "../types";
 
-export function TodayView({ period, signedInAs, checklistClosed, actions, metrics, payouts, canSeeFinance, onOpenAction, onViewActions, onNavigate, notify }: { period: string; signedInAs: string; checklistClosed: boolean; actions: ShopAction[]; metrics: DashboardMetrics; payouts: Payout[]; canSeeFinance: boolean; onOpenAction: (action: ShopAction) => void; onViewActions: () => void; onNavigate: (view: View) => void; notify: Notify }) {
+export function TodayView({ period, signedInAs, checklistClosed, actions, actionCount, urgentCount, metrics, payouts, canSeeFinance, onOpenAction, onViewActions, onNavigate, notify }: { period: string; signedInAs: string; checklistClosed: boolean; actions: ShopAction[]; actionCount: number; urgentCount: number; metrics: DashboardMetrics; payouts: Payout[]; canSeeFinance: boolean; onOpenAction: (action: ShopAction) => void; onViewActions: () => void; onNavigate: (view: View) => void; notify: Notify }) {
   const data = metrics.periods[period];
   const { asOf } = metrics;
   // "วันนี้" must not mean a day that has passed: if the last sync was earlier, name its day.
@@ -38,13 +34,13 @@ export function TodayView({ period, signedInAs, checklistClosed, actions, metric
   const leadingBlanks = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
   const calendarDays = Array.from({ length: new Date(Date.UTC(year, month, 0)).getUTCDate() }, (_, index) => index + 1);
   const payoutDays = new Set(payouts.filter((payout) => payout.expectedOn.startsWith(asOf.date.slice(0, 7))).map((payout) => Number(payout.expectedOn.slice(8, 10))));
-  const [selectedDay, setSelectedDay] = useState(anchorDay);
+  const when = period === "วันนี้" ? `${todayLabel} ` : `${period}ล่าสุด `;
+  const summary = daySummary({ when, sales: data.sales, orders: data.orders, profit: data.profit, change: data.change, trend: data.changeTrend, actionCount, urgentCount, firstAction: actions[0]?.title });
 
   return (
     <>
       <section className="welcome-row">
-        <div><h2>ยินดีต้อนรับกลับ {signedInAs}!</h2><p>ดูสุขภาพร้านและจัดการเรื่องสำคัญได้จากที่เดียว</p></div>
-        {canSeeFinance && <button className="primary-button add-cost-button icon-text-button" onClick={() => onNavigate("stock")}><Plus size={17} />เพิ่มข้อมูลต้นทุน</button>}
+        <div><h2>สวัสดี {signedInAs}</h2><p className="day-summary">{summary}</p></div>
       </section>
 
       {canSeeFinance && !checklistClosed && <OnboardingChecklist metrics={metrics} onNavigate={onNavigate} notify={notify} />}
@@ -91,7 +87,7 @@ export function TodayView({ period, signedInAs, checklistClosed, actions, metric
           </section>
 
           <section className="panel compact-action-panel">
-            <div className="panel-heading"><div><p>Action Center</p><h3>เรื่องสำคัญที่ควรจัดการ</h3></div><button className="quiet-button icon-text-button" onClick={onViewActions}>ดูทั้งหมด <ArrowRight size={15} /></button></div>
+            <div className="panel-heading"><div><p>สิ่งที่ต้องทำ</p><h3>เรื่องสำคัญที่ควรจัดการก่อน</h3></div><button className="quiet-button icon-text-button" onClick={onViewActions}>ดูทั้งหมด <ArrowRight size={15} /></button></div>
             {actions.length > 0 ? <div className="compact-action-list">{actions.map((action) => (
               <button key={action.key} onClick={() => onOpenAction(action)}>
                 <span className={`action-symbol ${action.tone}`}><ActionToneIcon tone={action.tone} /></span>
@@ -106,7 +102,7 @@ export function TodayView({ period, signedInAs, checklistClosed, actions, metric
             <div className="channel-table table-scroll">
               <div className="table-row table-head"><span>ช่องทาง</span><span>ยอดขาย</span><span>ออเดอร์</span><span>กำไร</span><span>อัตรากำไร</span></div>
               {metrics.channels.map((row) => (
-                <div className="table-row" key={row.code}><span><i className={`channel-logo ${row.code}`}>{row.channel[0]}</i>{row.channel}</span><span>{row.sales}</span><span>{row.orders}</span><strong>{row.profit}</strong><StatusPill tone="good">{row.margin}</StatusPill></div>
+                <div className="table-row" key={row.code}><span><ChannelLogo code={row.code} name={row.channel} />{row.channel}</span><span>{row.sales}</span><span>{row.orders}</span><strong>{row.profit}</strong><StatusPill tone="good">{row.margin}</StatusPill></div>
               ))}
             </div>
             {metrics.channels.length === 0 && <EmptyState title="ยังไม่มีออเดอร์ในช่วงนี้" detail="เมื่อมีออเดอร์เข้ามา ยอดของแต่ละช่องทางจะแสดงที่นี่" />}
@@ -116,19 +112,18 @@ export function TodayView({ period, signedInAs, checklistClosed, actions, metric
 
         <aside className="right-rail">
           <section className="panel calendar-panel">
-            <div className="calendar-head"><button aria-label="เดือนก่อนหน้า" onClick={() => notify("ตัวอย่าง — ปฏิทินแสดงเฉพาะเดือนของข้อมูลล่าสุด", "demo")}><ChevronLeft size={19} /></button><strong>{monthName}</strong><button aria-label="เดือนถัดไป" onClick={() => notify("ตัวอย่าง — ปฏิทินแสดงเฉพาะเดือนของข้อมูลล่าสุด", "demo")}><ChevronRight size={19} /></button></div>
+            <div className="calendar-head"><strong>{monthName}</strong><small><i />วันที่มีเงินเข้า</small></div>
             <div className="weekdays">{["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"].map((day) => <span key={day}>{day}</span>)}</div>
             <div className="calendar-grid">
               {Array.from({ length: leadingBlanks }, (_, index) => <span key={`blank-${index}`} aria-hidden="true" />)}
-              {calendarDays.map((day) => <button key={day} className={`${selectedDay === day ? "selected" : ""} ${payoutDays.has(day) ? "has-event" : ""}`} aria-label={payoutDays.has(day) ? `${day} — มีเงินเข้า` : undefined} onClick={() => setSelectedDay(day)}>{day}</button>)}
+              {calendarDays.map((day) => <span key={day} className={`${anchorDay === day ? "selected" : ""} ${payoutDays.has(day) ? "has-event" : ""}`} aria-label={payoutDays.has(day) ? `${day} — มีเงินเข้า` : undefined}>{day}</span>)}
             </div>
-            <button className="calendar-cta icon-text-button" onClick={() => notify(`ตัวอย่าง — กำหนดการวันที่ ${selectedDay} ยังไม่เปิดใช้งาน`, "demo")}><CalendarDays size={16} />ดูวันที่ {selectedDay} {monthName}</button>
           </section>
 
           {canSeeFinance && <section className="payout-schedule">
-            <div className="rail-heading"><h3>เงินที่กำลังจะเข้า <ExampleTag /></h3><button className="icon-text-button" onClick={() => notify("ตัวอย่าง — หน้ากำหนดการรับเงินยังไม่เปิดใช้งาน", "demo")}>ดูทั้งหมด <ArrowRight size={14} /></button></div>
+            <div className="rail-heading"><h3>เงินที่กำลังจะเข้า <ExampleTag /></h3></div>
             {payouts.map((payout, index) => (
-              <article key={payout.platform}><i className={`channel-logo ${payout.accent}`}>{payout.platform[0]}</i><div><strong>{payout.platform}</strong><span>{index === 0 ? "พรุ่งนี้" : payout.date} · {payout.orders}</span></div><b>{payout.amount}</b></article>
+              <article key={payout.platform}><ChannelLogo code={payout.accent} name={payout.platform} /><div><strong>{payout.platform}</strong><span>{index === 0 ? "พรุ่งนี้" : payout.date} · {payout.orders}</span></div><b>{payout.amount}</b></article>
             ))}
           </section>}
         </aside>

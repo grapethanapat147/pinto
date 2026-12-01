@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ShoppingCart, Sparkles } from "lucide-react";
 
 import { EmptyState } from "./EmptyState";
+import { ChannelLogo } from "./ChannelLogo";
 import { ExampleTag, StatusPill } from "./StatusPill";
 import { formatBaht } from "../format";
 import type { ChannelSyncRow, DashboardMetrics, InventoryItem, Notify, RecommendationPanel } from "../types";
@@ -96,7 +96,7 @@ export function StockView({ inventory, metrics, channelSync, recommendation, not
 
       <section className="stock-layout">
         <article className="panel data-panel stock-panel">
-          <div className="panel-heading stock-heading"><div><p>สต๊อกทุกช่องทาง</p><h3>รู้จำนวนจริงก่อนรับออเดอร์เพิ่ม</h3></div><button className="primary-button icon-text-button" onClick={() => notify("ตัวอย่าง — การสร้างใบสั่งซื้อยังไม่เปิดใช้งาน", "demo")}><ShoppingCart size={16} />สร้างใบสั่งซื้อ</button></div>
+          <div className="panel-heading stock-heading"><div><p>สต๊อกทุกช่องทาง</p><h3>รู้จำนวนจริงก่อนรับออเดอร์เพิ่ม</h3></div></div>
           <div className="order-filter-row" aria-label="กรองสถานะสต๊อก">{stockFilters.map((item) => <button key={item} className={stockFilter === item ? "active" : ""} onClick={() => setStockFilter(item)}>{item}</button>)}</div>
           <div className={`stock-table table-scroll${showCost ? " with-cost" : ""}`}>
             <div className="stock-row stock-head"><span>สินค้า</span><span>คงเหลือ</span><span>จองแล้ว</span><span>ขายได้อีก</span>{showCost && <span>ต้นทุน/ชิ้น</span>}<span>ซิงก์ช่องทาง</span><span>สถานะ</span></div>
@@ -114,18 +114,17 @@ export function StockView({ inventory, metrics, channelSync, recommendation, not
         </article>
 
         <aside className="panel stock-insight">
-          <span className="spark dark"><Sparkles size={20} /></span><p>{recommendation?.kicker} <ExampleTag /></p><h3>{recommendation?.title}</h3><p>{recommendation?.body}</p>
+          <p>{recommendation?.kicker} <ExampleTag /></p><h3>{recommendation?.title}</h3><p>{recommendation?.body}</p>
           <div className="restock-list">{metrics.restock.map((item) => (
             <div key={item.name}><span>{item.name}</span><strong>{item.quantity}</strong></div>
           ))}</div>
-          <button className="primary-button wide" onClick={() => notify("ตัวอย่าง — ใบสั่งซื้อยังไม่เปิดใช้งาน จึงยังไม่ได้เพิ่มสินค้า", "demo")}>{recommendation?.cta}</button>
         </aside>
       </section>
 
       <section className="channel-sync-grid" aria-label="สถานะการเชื่อมต่อสต๊อก">
         {channelSync.map((row) => (
           <article key={row.code}>
-            <i className={`channel-logo ${row.accent}`}>{row.displayName[0]}</i>
+            <ChannelLogo code={row.accent} name={row.displayName} />
             <div><strong>{row.displayName}</strong><span>{row.detail}</span></div>
             <StatusPill tone={row.tone}>{row.label}</StatusPill>
           </article>

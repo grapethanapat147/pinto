@@ -40,8 +40,8 @@ export function isVisibleTo(item: NavItem, canSeeFinance: boolean): boolean {
 
 /** Kickers with a number are replaced by `metrics.kickers` (PIN-0030); these are the fallbacks. */
 export const viewTitles: Record<View, ViewTitle> = {
-  today: { kicker: "หน้าหลัก", title: "ภาพรวมร้าน" },
-  actions: { kicker: "Action Center", title: "เรื่องที่รอการตัดสินใจ" },
+  today: { kicker: "หน้าหลัก", title: "วันนี้" },
+  actions: { kicker: "สรุปจากข้อมูลร้าน", title: "สิ่งที่ต้องทำ" },
   orders: { kicker: "ออเดอร์", title: "ออเดอร์ทุกช่องทาง" },
   inbox: { kicker: "ข้อความลูกค้า", title: "กล่องข้อความลูกค้า" },
   stock: { kicker: "สินค้า", title: "สินค้าและสต๊อก" },
